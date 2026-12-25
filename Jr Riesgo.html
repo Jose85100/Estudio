@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan de Estudios · Analista de Riesgos — Mercado &amp; Liquidez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --abyss:   #0B2126;
+    --panel:   #102E34;
+    --panel2:  #16393F;
+    --line:    rgba(232,223,200,0.10);
+    --line2:   rgba(232,223,200,0.20);
+    --sand:    #E8DFC8;
+    --muted:   #8CA5A3;
+    --amber:   #E3A44A;
+    --coral:   #DB5A42;
+    --mint:    #6FC7B0;
+    --sky:     #6BA8D6;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--abyss); color: var(--sand);
+    font-family: 'Inter', -apple-system, sans-serif;
+    line-height: 1.65; -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content:''; position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(232,223,200,0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(232,223,200,0.028) 1px, transparent 1px);
+    background-size: 48px 48px; pointer-events: none; z-index: 0;
+  }
+  .wrap { position: relative; z-index:1; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(11,33,38,0.93); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 4px; flex-wrap: wrap; padding: 12px 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  nav a { color: var(--muted); text-decoration: none; padding: 5px 9px; border: 1px solid transparent; transition: color .18s, border-color .18s; }
+  nav a:hover { color: var(--amber); border-color: var(--line2); }
+  nav a.key { color: var(--amber); }
+
+  header { padding: 84px 0 54px; border-bottom: 1px solid var(--line); }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+    letter-spacing: 0.28em; text-transform: uppercase; color: var(--amber); margin-bottom: 26px;
+  }
+  h1 {
+    font-family: 'Fraunces', Georgia, serif; font-weight: 600;
+    font-size: clamp(36px, 5.6vw, 62px); line-height: 1.07;
+    letter-spacing: -0.015em; margin-bottom: 24px;
+  }
+  h1 em { font-style: italic; color: var(--amber); }
+  .lede { font-size: 17px; color: var(--muted); max-width: 680px; margin-bottom: 42px; }
+  .lede strong { color: var(--sand); font-weight: 500; }
+
+  .spread {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+    border: 1px solid var(--line2); background: var(--panel); margin-bottom: 38px;
+  }
+  .spread-side { padding: 22px 26px; }
+  .spread-side.ask { text-align: right; }
+  .spread-lab { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+  .spread-val { font-family: 'Fraunces', serif; font-size: 24px; font-weight: 600; line-height:1.2; }
+  .spread-side.bid .spread-val { color: var(--muted); }
+  .spread-side.ask .spread-val { color: var(--mint); }
+  .spread-mid { padding: 22px 30px; border-left: 1px solid var(--line2); border-right: 1px solid var(--line2); background: var(--panel2); text-align: center; }
+  .spread-mid .spread-val { color: var(--amber); }
+  .spread-note { grid-column: 1 / -1; border-top: 1px solid var(--line); padding: 12px 26px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 42px; }
+  .stat .n { font-family: 'Fraunces', serif; font-size: 32px; font-weight: 600; line-height: 1.1; }
+  .stat .l { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+  section { padding: 70px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 42px; max-width: 780px; }
+  .sec-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); margin-bottom: 14px; }
+  h2 { font-family: 'Fraunces', serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 16px; }
+  .sec-desc { color: var(--muted); font-size: 15.5px; }
+
+  /* Escalera */
+  .ladder { border: 1px solid var(--line2); background: var(--panel); }
+  .ladder-row { display: grid; grid-template-columns: 158px 1fr 90px; align-items: center; gap: 18px; padding: 15px 22px; border-bottom: 1px solid var(--line); }
+  .ladder-row:last-child { border-bottom: none; }
+  .ladder-row.head { background: var(--panel2); font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .band { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; }
+  .band small { display:block; color: var(--muted); font-size: 10px; margin-top:2px; }
+  .bar-track { height: 26px; background: rgba(232,223,200,0.05); }
+  .bar-fill { height: 100%; display: flex; align-items: center; padding-left: 11px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--abyss); font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .bar-fill.s { background: var(--amber); }
+  .bar-fill.y1 { background: var(--mint); }
+  .bar-fill.y2 { background: var(--coral); color: var(--sand); }
+  .hrs { font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-align: right; font-weight: 500; }
+
+  /* Tabla promedio vs top */
+  .versus { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line2); border: 1px solid var(--line2); }
+  .vs-head { padding: 14px 20px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .vs-head.avg { background: var(--panel2); color: var(--muted); }
+  .vs-head.top { background: var(--panel2); color: var(--amber); }
+  .vs-cell { background: var(--panel); padding: 15px 20px; font-size: 13.5px; }
+  .vs-cell.avg { color: var(--muted); }
+  .vs-cell.top { color: var(--sand); border-left: 2px solid var(--amber); }
+
+  /* Día del analista */
+  .day-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:1px; background: var(--line2); border: 1px solid var(--line2); }
+  .hour { background: var(--panel); padding: 18px 16px; }
+  .hour-t { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--amber); margin-bottom: 8px; }
+  .hour-d { font-size: 12.5px; color: var(--muted); line-height:1.5; }
+  .hour-d b { color: var(--sand); font-weight: 500; display:block; margin-bottom:3px; }
+
+  /* Módulos */
+  .phase-head { display: flex; align-items: baseline; gap: 20px; flex-wrap: wrap; padding: 22px 26px; border: 1px solid var(--line2); border-left: 4px solid var(--amber); background: var(--panel); margin-bottom: 28px; }
+  .phase-head.p1 { border-left-color: var(--mint); }
+  .phase-head.p2 { border-left-color: var(--coral); }
+  .phase-when { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .phase-name { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; }
+  .phase-hrs { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--amber); }
+
+  .mods { display: grid; grid-template-columns: repeat(auto-fit, minmax(370px, 1fr)); gap: 20px; margin-bottom: 48px; }
+  .mod { background: var(--panel); border: 1px solid var(--line2); border-top: 3px solid var(--amber); padding: 26px 26px 22px; }
+  .mod.m { border-top-color: var(--mint); }
+  .mod.c { border-top-color: var(--coral); }
+  .mod.s { border-top-color: var(--sky); }
+  .mod.full { grid-column: 1 / -1; }
+  .mod-id { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .mod-t { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 600; line-height: 1.25; margin-bottom: 9px; }
+  .mod-d { font-size: 13px; color: var(--muted); margin-bottom: 18px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .cols h5 { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; font-weight: 500; }
+  ul.topics { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  ul.topics li { font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.55; padding: 5px 10px; background: rgba(232,223,200,0.035); border-left: 2px solid var(--line2); }
+  ul.topics li b { color: var(--amber); font-weight: 600; }
+  ul.topics li .f { color: var(--mint); font-style: italic; font-size: 10px; }
+  .mod-foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--muted); }
+  .deliv { color: var(--sand); text-align: right; }
+  .deliv span { color: var(--muted); }
+  .formula { background: rgba(0,0,0,0.28); border-left: 3px solid var(--mint); padding: 15px 18px; margin: 16px 0 0; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--mint); line-height: 1.9; overflow-x: auto; }
+  .formula .c { color: var(--muted); font-size: 10px; }
+
+  .note { display: flex; gap: 18px; background: var(--panel2); border: 1px solid var(--line2); border-left: 3px solid var(--amber); padding: 22px 26px; }
+  .note .ic { color: var(--amber); font-size: 18px; line-height: 1.2; }
+  .note p { font-size: 13.5px; color: var(--muted); }
+  .note strong { color: var(--sand); font-weight: 600; }
+  .note em { color: var(--mint); font-style: italic; }
+
+  /* Checklist diciembre */
+  .check { border: 1px solid var(--line2); background: var(--panel); }
+  .check-row { display: grid; grid-template-columns: 34px 1fr; gap: 14px; padding: 14px 22px; border-bottom: 1px solid var(--line); align-items: start; }
+  .check-row:last-child { border-bottom: none; }
+  .box { width: 17px; height: 17px; border: 1.5px solid var(--amber); margin-top: 3px; }
+  .check-t { font-size: 13.5px; font-weight: 500; margin-bottom: 2px; }
+  .check-d { font-size: 12.5px; color: var(--muted); }
+
+  .tbl-wrap { border: 1px solid var(--line2); overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+  thead { background: var(--panel2); }
+  th { text-align: left; padding: 13px 18px; font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--line2); }
+  td { padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--panel); }
+  tr:last-child td { border-bottom: none; }
+  td.mono { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  footer { padding: 52px 0 70px; text-align: center; }
+  .foot-q { font-family: 'Fraunces', serif; font-style: italic; font-size: 18px; max-width: 600px; margin: 0 auto 22px; }
+  .foot-line { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+  .foot-line b { color: var(--amber); font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .cols, .versus { grid-template-columns: 1fr; }
+    .spread { grid-template-columns: 1fr; }
+    .spread-mid { border-left:none; border-right:none; border-top:1px solid var(--line2); border-bottom:1px solid var(--line2); text-align:left; }
+    .spread-side.ask { text-align: left; }
+    .ladder-row { grid-template-columns: 100px 1fr 58px; gap:10px; padding: 13px 14px; }
+    .mods { grid-template-columns: 1fr; }
+    .stats { gap: 26px; }
+    .mod-foot { flex-direction: column; align-items: flex-start; }
+    .deliv { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#meta" class="key">Meta: Diciembre</a>
+  <a href="#dia">El trabajo real</a>
+  <a href="#brecha">Promedio vs Top 5%</a>
+  <a href="#escalera">Calendario</a>
+  <a href="#sprint">Sprint Ago–Dic</a>
+  <a href="#checklist">Checklist</a>
+  <a href="#ano1">Año 1</a>
+  <a href="#ano2">Año 2</a>
+  <a href="#biblio">Bibliografía</a>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Plan de estudios · Analista de riesgos · Mercado &amp; Liquidez</div>
+    <h1>De economista a<br><em>analista de riesgos</em><br>en cinco meses</h1>
+    <p class="lede">No es un plan para volverse quant. Es un plan para <strong>hacer bien el trabajo de un analista de riesgos</strong> — y hacerlo mejor que el 95% de los que entran al puesto. Cinco meses para ser contratable en diciembre. Dos años más para volverse la persona a la que le preguntan cuando el número no cuadra.</p>
+
+    <div class="spread">
+      <div class="spread-side bid">
+        <div class="spread-lab">Agosto 2026</div>
+        <div class="spread-val">Economista</div>
+      </div>
+      <div class="spread-mid">
+        <div class="spread-lab">260 horas · 5 meses</div>
+        <div class="spread-val">El sprint</div>
+      </div>
+      <div class="spread-side ask">
+        <div class="spread-lab">Diciembre 2026</div>
+        <div class="spread-val">Analista junior · top 5%</div>
+      </div>
+      <div class="spread-note">// Después: 2 años para pasar de junior sólida a especialista en liquidez.</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n" style="color:var(--amber)">Dic</div><div class="l">Fecha de contratable</div></div>
+      <div class="stat"><div class="n">2 h</div><div class="l">Diarias · 6 días</div></div>
+      <div class="stat"><div class="n">19</div><div class="l">Módulos</div></div>
+      <div class="stat"><div class="n">1.500</div><div class="l">Horas · 29 meses</div></div>
+      <div class="stat"><div class="n">19</div><div class="l">Entregables</div></div>
+    </div>
+  </header>
+
+  <!-- ══ META ══ -->
+  <section id="meta">
+    <div class="sec-head">
+      <div class="sec-tag">Lo primero: qué significa la meta</div>
+      <h2>Qué es exactamente un analista de riesgos junior</h2>
+      <p class="sec-desc">Aquí hay una confusión que arruina muchos planes de estudio. El analista de riesgos <em>no construye</em> el modelo de VaR desde cero — eso lo hace el equipo de modelos, y suele ser un rol distinto. El analista <strong>corre el modelo, vigila los límites, detecta cuando el número está mal, explica por qué se movió, y lo reporta</strong> al regulador y al comité.</p>
+    </div>
+
+    <div class="mods">
+      <div class="mod full">
+        <div class="mod-id">La distinción que define este plan</div>
+        <div class="mod-t">Analista de riesgos ≠ Quant de riesgos</div>
+        <div class="cols">
+          <div>
+            <h5>▸ Lo que sí necesita dominar</h5>
+            <ul class="topics">
+              <li><b>Los instrumentos</b> — qué es y cómo se mueve cada posición</li>
+              <li><b>El dato</b> — de dónde viene, cómo se cuadra, cuándo miente</li>
+              <li><b>El cálculo</b> — VaR, duración, DV01, gap de liquidez</li>
+              <li><b>El límite</b> — qué es un exceso y qué se hace cuando pasa</li>
+              <li><b>La explicación</b> — por qué el riesgo subió ayer</li>
+              <li><b>El reporte</b> — diario, regulatorio, para comité</li>
+              <li><b>La norma</b> — SARM, SARL, IRL, lo que exige la SFC</li>
+              <li><b>Las herramientas</b> — Excel, SQL, Python, en ese orden de uso</li>
+            </ul>
+          </div>
+          <div>
+            <h5>▸ Lo que NO se necesita para entrar</h5>
+            <ul class="topics">
+              <li><b>Teoría de la medida</b> — no aparece en el trabajo diario</li>
+              <li><b>Cálculo estocástico</b> — útil después, no para entrar</li>
+              <li><b>Derivar Black-Scholes</b> — basta saber usarlo y criticarlo</li>
+              <li><b>Modelos propios desde cero</b> — eso es el equipo de modelos</li>
+              <li><b>C++ / baja latencia</b> — eso es trading, otro camino</li>
+              <li><b>Papers de frontera</b> — vienen en el Año 2, si acaso</li>
+              <li style="border-left-color:var(--amber)"><b>Lo importante:</b> nada de esto se descarta — se <em>pospone</em></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-foot">
+          <span>Cinco meses alcanzan para la columna izquierda. No alcanzan para las dos.</span>
+          <span class="deliv"><span>Regla:</span> profundidad práctica &gt; amplitud teórica</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ EL DÍA ══ -->
+  <section id="dia">
+    <div class="sec-head">
+      <div class="sec-tag">Diseño inverso</div>
+      <h2>El día real de un analista de riesgos</h2>
+      <p class="sec-desc">Todo el temario de abajo sale de esta jornada. Si un tema no aparece en algún momento de este día —o en el comité del jueves, o en el reporte del mes— no entra en los primeros cinco meses.</p>
+    </div>
+
+    <div class="day-strip">
+      <div class="hour"><div class="hour-t">07:30</div><div class="hour-d"><b>Cierre y datos</b>Bajar precios, curvas y posiciones del día anterior. Validar que no falte nada.</div></div>
+      <div class="hour"><div class="hour-t">08:00</div><div class="hour-d"><b>Cuadre</b>Conciliar posiciones con front y contabilidad. Aquí aparecen el 90% de los errores.</div></div>
+      <div class="hour"><div class="hour-t">08:45</div><div class="hour-d"><b>Corre el VaR</b>Ejecutar el motor, revisar que los factores estén completos y sanos.</div></div>
+      <div class="hour"><div class="hour-t">09:30</div><div class="hour-d"><b>Límites</b>Revisar consumo vs límite. ¿Hay exceso? ¿Quién lo autoriza? ¿Se escala?</div></div>
+      <div class="hour"><div class="hour-t">10:00</div><div class="hour-d"><b>P&amp;L explain</b>El riesgo subió 12%. ¿Por qué? Posición nueva, vol, curva, o error de dato.</div></div>
+      <div class="hour"><div class="hour-t">11:00</div><div class="hour-d"><b>Reporte diario</b>Enviar el informe. Una página. Que se entienda sin llamar a preguntar.</div></div>
+      <div class="hour"><div class="hour-t">14:00</div><div class="hour-d"><b>Liquidez</b>Actualizar la escalera de bandas, el IRL, el colchón de activos líquidos.</div></div>
+      <div class="hour"><div class="hour-t">16:00</div><div class="hour-d"><b>Regulatorio</b>Formatos de la SFC, cuadres, trazabilidad de cada cifra reportada.</div></div>
+    </div>
+
+    <div class="note" style="margin-top:32px">
+      <div class="ic">◆</div>
+      <p><strong>Fíjate en lo que domina el día:</strong> datos, cuadres, explicación y reporte. El cálculo puro son 45 minutos. Por eso un plan que dedica cinco meses a matemática abstracta produce a alguien que <em>no puede hacer el trabajo el primer día</em> — mientras que este produce a alguien que sí.</p>
+    </div>
+  </section>
+
+  <!-- ══ BRECHA ══ -->
+  <section id="brecha">
+    <div class="sec-head">
+      <div class="sec-tag">La meta es percentil 95, no "aprobar"</div>
+      <h2>Qué separa al junior promedio del top 5%</h2>
+      <p class="sec-desc">Nunca es la matemática. Los dos saben calcular un VaR. La diferencia está en lo que hacen cuando el número se ve raro — y en si alguien confía en ellos para presentarlo.</p>
+    </div>
+
+    <div class="versus">
+      <div class="vs-head avg">El analista promedio</div>
+      <div class="vs-head top">El percentil 95</div>
+
+      <div class="vs-cell avg">Corre el reporte y lo envía.</div>
+      <div class="vs-cell top">Mira el número, nota que el VaR cayó 30% sin razón, y encuentra que faltó una curva en el cargue.</div>
+
+      <div class="vs-cell avg">Dice "el VaR es 4.200 millones".</div>
+      <div class="vs-cell top">Dice "el VaR subió 18%: dos tercios por la posición nueva en TES largos, un tercio por vol del USD/COP".</div>
+
+      <div class="vs-cell avg">Entiende el instrumento por su nombre.</div>
+      <div class="vs-cell top">Sabe a qué factores es sensible, y puede discutirlo con el trader sin que lo pasen por encima.</div>
+
+      <div class="vs-cell avg">Usa el modelo como una caja negra.</div>
+      <div class="vs-cell top">Sabe qué supuesto tiene el modelo, y por eso sabe en qué mercado va a fallar.</div>
+
+      <div class="vs-cell avg">Copia el formato regulatorio del mes pasado.</div>
+      <div class="vs-cell top">Leyó la norma. Sabe qué exige y por qué, y detecta cuando el formato quedó desactualizado.</div>
+
+      <div class="vs-cell avg">Escribe un correo de seis párrafos.</div>
+      <div class="vs-cell top">Escribe cinco líneas: qué pasó, cuánto, por qué, qué se hace, qué se necesita.</div>
+
+      <div class="vs-cell avg">Espera a que le pidan el análisis.</div>
+      <div class="vs-cell top">Llega con el análisis antes de que lo pidan, porque vio venir el movimiento.</div>
+    </div>
+
+    <div class="note" style="margin-top:32px">
+      <div class="ic">◆</div>
+      <p><strong>Cómo se entrena esto:</strong> cada una de esas siete filas es un hábito, no un tema. Por eso el plan exige, desde el primer mes, trabajar con <em>datos reales y sucios</em> (TES, COLCAP, USD/COP), romper los modelos a propósito, y escribir una nota de una página cada semana. Los tres hábitos que producen la columna derecha.</p>
+    </div>
+  </section>
+
+  <!-- ══ ESCALERA ══ -->
+  <section id="escalera">
+    <div class="sec-head">
+      <div class="sec-tag">El calendario</div>
+      <h2>La escalera del plan</h2>
+      <p class="sec-desc">En riesgo de liquidez la exposición se ordena en bandas de tiempo. Este plan se lee igual: cada banda tiene sus horas comprometidas y su vencimiento. La primera —la única con fecha dura— vence en diciembre.</p>
+    </div>
+
+    <div class="ladder">
+      <div class="ladder-row head"><div>Banda</div><div>Contenido</div><div style="text-align:right">Horas</div></div>
+
+      <div class="ladder-row">
+        <div class="band" style="color:var(--amber)">Ago — Dic 2026<small>Sprint · meta dura</small></div>
+        <div class="bar-track"><div class="bar-fill s" style="width:42%">Contratable: instrumentos, datos, VaR, liquidez, norma, reporte</div></div>
+        <div class="hrs" style="color:var(--amber)">260</div>
+      </div>
+
+      <div class="ladder-row">
+        <div class="band">Ene — Jun 2027<small>Año 1 · H1</small></div>
+        <div class="bar-track"><div class="bar-fill y1" style="width:49%">Volatilidad, VaR/ES avanzado, backtesting, derivados</div></div>
+        <div class="hrs">300</div>
+      </div>
+
+      <div class="ladder-row">
+        <div class="band">Jul — Dic 2027<small>Año 1 · H2</small></div>
+        <div class="bar-track"><div class="bar-fill y1" style="width:52%">Liquidez de mercado, ALM y fondeo, Basilea y FRTB</div></div>
+        <div class="hrs">320</div>
+      </div>
+
+      <div class="ladder-row">
+        <div class="band">Ene — Jun 2028<small>Año 2 · H1</small></div>
+        <div class="bar-track"><div class="bar-fill y2" style="width:48%">Colas y cópulas, stress testing, contraparte</div></div>
+        <div class="hrs">290</div>
+      </div>
+
+      <div class="ladder-row">
+        <div class="band">Jul — Dic 2028<small>Año 2 · H2</small></div>
+        <div class="bar-track"><div class="bar-fill y2" style="width:54%">Validación, riesgo integrado, capstone y posicionamiento</div></div>
+        <div class="hrs">330</div>
+      </div>
+
+      <div class="ladder-row" style="background:var(--panel2)">
+        <div class="band" style="color:var(--amber)">Total<small>29 meses</small></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--amber),var(--mint),var(--coral));color:var(--abyss)">Contratable → Sólida → Especialista en liquidez</div></div>
+        <div class="hrs" style="color:var(--amber)">1.500</div>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:30px">
+      <div class="ic">◆</div>
+      <p><strong>Ritmo:</strong> 2 h/día × 6 días = 12 h/semana ≈ 52 h/mes. Lun–Mar teoría · Mié ejercicios · Jue–Vie herramienta y datos reales · Sáb repaso y la nota de una página · <em>Dom descanso, sin excepción</em> — el plan dura 29 meses y el agotamiento lo mata en tres.</p>
+    </div>
+  </section>
+
+  <!-- ══ SPRINT ══ -->
+  <section id="sprint">
+    <div class="sec-head">
+      <div class="sec-tag">Banda 1 · Agosto — Diciembre 2026 · 260 horas</div>
+      <h2>El sprint: contratable en diciembre</h2>
+      <p class="sec-desc">Siete módulos, ordenados por lo que se necesita primero. Nada aquí es "cultura general": cada tema aparece en el día de trabajo de la sección anterior. La secuencia importa — no se puede medir el riesgo de algo que no se entiende, ni explicar un número que no se sabe de dónde salió.</p>
+    </div>
+
+    <div class="phase-head">
+      <div>
+        <div class="phase-when">Sprint · 5 meses · meta con fecha</div>
+        <div class="phase-name">De cero a analista junior por encima del promedio</div>
+      </div>
+      <div class="phase-hrs">260 h</div>
+    </div>
+
+    <div class="mods">
+
+      <div class="mod full">
+        <div class="mod-id">Módulo 01 · Agosto 2026 · 40 h</div>
+        <div class="mod-t">Los mercados y los instrumentos — el terreno</div>
+        <div class="mod-d">Primero, saber de qué se habla. Un analista que no entiende qué es un TES, una simultánea o un forward de dólar no puede medir nada: solo transcribe números. Este módulo es puro vocabulario operativo del mercado colombiano.</div>
+        <div class="cols">
+          <div>
+            <h5>▸ Instrumentos</h5>
+            <ul class="topics">
+              <li><b>Renta fija</b> — bono, cupón, principal, vencimiento</li>
+              <li><b>TES</b> — tasa fija y UVR, subastas, referencias líquidas</li>
+              <li><b>Deuda corporativa</b> — emisiones locales, calificación</li>
+              <li><b>Renta variable</b> — acciones, COLCAP, ADR</li>
+              <li><b>Divisas</b> — spot USD/COP, forward, NDF, TRM</li>
+              <li><b>Money market</b> — repos, simultáneas, interbancario, IBR</li>
+              <li><b>Derivados básicos</b> — forward, futuro, swap, opción</li>
+              <li><b>CDT y captaciones</b> — el pasivo del banco</li>
+            </ul>
+          </div>
+          <div>
+            <h5>▸ Estructura y actores</h5>
+            <ul class="topics">
+              <li><b>Quién es quién</b> — banco, comisionista, fiduciaria, fondo</li>
+              <li><b>La mesa de dinero</b> — trader, estructurador, mesa propia</li>
+              <li><b>Front / middle / back office</b> — dónde encaja riesgos</li>
+              <li><b>Infraestructura</b> — BVC, SEN, MEC, Deceval, CRCC</li>
+              <li><b>Libro de negociación vs bancario</b> — la frontera y por qué importa</li>
+              <li><b>Marcación a mercado</b> — precios de proveedor (Precia)</li>
+              <li><b>Factores de riesgo</b> — tasa, spread, FX, equity, vol</li>
+              <li><b>Mapeo</b> — de la posición al factor: el primer reflejo del analista</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-foot">
+          <span>⏱ 40 h · Agosto · el módulo que hace que todo lo demás tenga sentido</span>
+          <span class="deliv"><span>Entregable:</span> Glosario propio + mapa de factores de un portafolio real</span>
+        </div>
+      </div>
+
+      <div class="mod">
+        <div class="mod-id">Módulo 02 · Ago — Sep 2026 · 45 h</div>
+        <div class="mod-t">Matemática financiera y renta fija aplicada</div>
+        <div class="mod-d">La aritmética que se usa todos los días. No es teoría: es lo que hay que saber calcular a mano en una entrevista y en Excel a las 8 de la mañana.</div>
+        <ul class="topics">
+          <li><b>Valor del dinero en el tiempo</b> — VP, VF, anualidades</li>
+          <li><b>Tasas</b> — nominal, efectiva, continua; conversión entre ellas</li>
+          <li><b>Day count</b> — 30/360, act/365 y por qué cambia el número</li>
+          <li><b>Valoración de un bono</b> <span class="f">P = Σ CFₜ / (1+y)ᵗ</span></li>
+          <li><b>Precio limpio vs sucio</b> — cupón corrido</li>
+          <li><b>TIR / yield</b> — qué mide y qué supone</li>
+          <li><b>Curva de rendimientos</b> — spot, forward, bootstrapping básico</li>
+          <li><b>Duración de Macaulay</b> — plazo promedio ponderado</li>
+          <li><b>Duración modificada</b> <span class="f">ΔP/P ≈ −D_mod · Δy</span></li>
+          <li><b>Convexidad</b> — por qué la duración sola se queda corta</li>
+          <li><b>DV01 / PV01</b> — la unidad de trabajo del riesgo de tasa</li>
+          <li><b>Sensibilidad de un portafolio</b> — agregación de DV01</li>
+          <li><b>UVR e inflación implícita</b> — breakeven de los TES UVR</li>
+          <li><b>Cobertura básica</b> — cuántos futuros para neutralizar duración</li>
+        </ul>
+        <div class="mod-foot">
+          <span>⏱ 45 h · Ago–Sep</span>
+          <span class="deliv"><span>Entregable:</span> Valorador de TES en Excel, replicado en Python</span>
+        </div>
+      </div>
+
+      <div class="mod">
+        <div class="mod-id">Módulo 03 · Septiembre 2026 · 35 h</div>
+        <div class="mod-t">Estadística aplicada al riesgo</div>
+        <div class="mod-d">Solo lo que se usa. La estadística del analista es corta pero tiene que ser sólida: aquí se forma la intuición de cola que después sostiene todo el VaR.</div>
+        <ul class="topics">
+          <li><b>Retornos</b> — aritméticos vs logarítmicos, cuándo cada uno</li>
+          <li><b>Media, varianza, desviación</b> — y su lectura financiera</li>
+          <li><b>Volatilidad</b> — anualización <span class="f">σ_anual = σ_diaria · √252</span></li>
+          <li><b>Distribución normal</b> — y por qué los retornos no lo son</li>
+          <li><b>Asimetría y curtosis</b> — colas gordas, la evidencia empírica</li>
+          <li><b>Percentiles y cuantiles</b> — la definición operativa del VaR</li>
+          <li><b>Covarianza y correlación</b> — matriz de covarianzas</li>
+          <li><b>Diversificación</b> — por qué el riesgo del portafolio no se suma</li>
+          <li><b>Correlación en crisis</b> — cuando la diversificación desaparece</li>
+          <li><b>Regresión lineal</b> — beta, R², residuos</li>
+          <li><b>Series de tiempo</b> — estacionariedad, autocorrelación</li>
+          <li><b>Volatilidad cambiante</b> — clustering: la vol de hoy predice la de mañana</li>
+          <li><b>Simulación</b> — Monte Carlo básico, generar escenarios</li>
+        </ul>
+        <div class="mod-foot">
+          <span>⏱ 35 h · Septiembre</span>
+          <span class="deliv"><span>Entregable:</span> Estudio estadístico de retornos del COLCAP y USD/COP</span>
+        </div>
+      </div>
+
+      <div class="mod full">
+        <div class="mod-id">Módulo 04 · Sep — Oct 2026 · 50 h</div>
+        <div class="mod-t">Las herramientas — Excel, SQL y Python (en ese orden)</div>
+        <div class="mod-d">Aquí hay un error clásico: creer que Python es lo importante. En el 80% de las áreas de riesgo el trabajo diario ocurre en Excel y los datos salen de SQL. Python es la ventaja competitiva, no el requisito. Se aprenden los tres, en el orden en que se usan.</div>
+        <div class="cols">
+          <div>
+            <h5>▸ Excel &amp; SQL — el trabajo diario</h5>
+            <ul class="topics">
+              <li><b>Excel financiero</b> — VNA, TIR, funciones de fecha</li>
+              <li><b>Búsquedas</b> — BUSCARX, ÍNDICE+COINCIDIR</li>
+              <li><b>Tablas dinámicas</b> — agregación de posiciones</li>
+              <li><b>Matrices</b> — MMULT y TRANSPONER: VaR en Excel</li>
+              <li><b>Escenarios</b> — buscar objetivo, tabla de datos</li>
+              <li><b>Modelo auditable</b> — supuestos separados, sin números duros</li>
+              <li><b>SQL</b> — SELECT, WHERE, JOIN, GROUP BY</li>
+              <li><b>SQL de riesgo</b> — extraer posiciones, precios, contrapartes</li>
+              <li><b>Cuadres en SQL</b> — detectar faltantes y duplicados</li>
+            </ul>
+          </div>
+          <div>
+            <h5>▸ Python — la ventaja</h5>
+            <ul class="topics">
+              <li><b>Base</b> — tipos, funciones, control de flujo</li>
+              <li><b>pandas</b> — DataFrame, fechas, filtros, merge</li>
+              <li><b>Series financieras</b> — retornos, rolling, resample</li>
+              <li><b>Limpieza</b> — faltantes, outliers, días no hábiles</li>
+              <li><b>NumPy</b> — matrices, covarianza, operaciones vectorizadas</li>
+              <li><b>Gráficos</b> — series, histogramas, distribución de pérdidas</li>
+              <li><b>Automatizar el reporte</b> — de 3 horas a 10 minutos</li>
+              <li><b>Reproducibilidad</b> — mismo insumo, mismo número, siempre</li>
+              <li><b>Git básico</b> — versionar el modelo</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-foot">
+          <span>⏱ 50 h · Sep–Oct · la herramienta que más veces le van a preguntar en la entrevista es Excel</span>
+          <span class="deliv"><span>Entregable:</span> Reporte diario de riesgo automatizado extremo a extremo</span>
+        </div>
+      </div>
+
+      <div class="mod full">
+        <div class="mod-id">Módulo 05 · Oct — Nov 2026 · 45 h · Núcleo del sprint</div>
+        <div class="mod-t">VaR, límites y el reporte diario</div>
+        <div class="mod-d">El corazón del oficio. La meta no es derivar el VaR: es calcularlo por tres métodos, saber cuál falla en qué mercado, detectar cuando el número está mal, y explicar en dos frases por qué se movió. Eso último es lo que casi ningún junior sabe hacer — y es exactamente lo que lo pone en el percentil 95.</div>
+        <div class="cols">
+          <div>
+            <h5>▸ Calcular</h5>
+            <ul class="topics">
+              <li><b>Qué es el VaR</b> <span class="f">P(pérdida &gt; VaR) = 1 − α</span></li>
+              <li><b>Los tres parámetros</b> — horizonte, confianza, moneda</li>
+              <li><b>VaR paramétrico</b> — varianza-covarianza, supuesto normal</li>
+              <li><b>VaR histórico</b> — sin supuestos, con memoria corta</li>
+              <li><b>VaR Monte Carlo</b> — simulación de factores</li>
+              <li><b>Cuál usar cuándo</b> — y qué esconde cada uno</li>
+              <li><b>Expected Shortfall</b> — qué hay <em>dentro</em> de la cola</li>
+              <li><b>VaR marginal e incremental</b> — quién aporta el riesgo</li>
+              <li><b>Backtesting</b> — contar excepciones, semáforo de Basilea</li>
+            </ul>
+          </div>
+          <div>
+            <h5>▸ Gestionar y explicar</h5>
+            <ul class="topics">
+              <li><b>Límites</b> — por mesa, producto, factor; VaR y nominal</li>
+              <li><b>Consumo de límite</b> — monitoreo y alertas tempranas</li>
+              <li><b>Exceso de límite</b> — qué se hace, quién autoriza, cómo se escala</li>
+              <li><b>Apetito de riesgo</b> — de dónde salen los límites</li>
+              <li><b>P&amp;L explain</b> — descomponer el movimiento del día</li>
+              <li><b>Atribución</b> — ¿posición nueva, mercado, vol o error de dato?</li>
+              <li><b>Diagnóstico de datos</b> — el VaR cayó 40%: ¿mejoró o falta una curva?</li>
+              <li><b>Reporte diario</b> — una página que se entienda sola</li>
+              <li><b>Stress básico</b> — shock de tasa, de FX, escenario histórico</li>
+            </ul>
+          </div>
+        </div>
+        <div class="formula">
+          <div class="c">// VaR paramétrico de un portafolio — lo que se calcula en Excel a diario</div>
+          VaR = z_α · σ_p · √h · V        <span class="c">// σ_p = √(wᵀ Σ w)</span><br>
+          <div class="c">// La pregunta del comité nunca es "¿cuánto es el VaR?".</div>
+          <div class="c">// Siempre es: "¿por qué subió?". Saber responder eso es el trabajo.</div>
+        </div>
+        <div class="mod-foot">
+          <span>⏱ 45 h · Oct–Nov · el módulo que se evalúa en toda entrevista</span>
+          <span class="deliv"><span>Entregable:</span> Motor de VaR (3 métodos) + informe diario con P&amp;L explain</span>
+        </div>
+      </div>
+
+      <div class="mod c">
+        <div class="mod-id">Módulo 06 · Noviembre 2026 · 30 h</div>
+        <div class="mod-t">Riesgo de liquidez — la especialidad, desde el día uno</div>
+        <div class="mod-d">Su diferenciador. Casi ningún junior llega sabiendo liquidez, porque los cursos la tratan como apéndice del riesgo de mercado. Son dos riesgos distintos: se puede ser solvente y morir un martes por la mañana.</div>
+        <ul class="topics">
+          <li><b>Las dos liquideces</b> — de mercado (¿puedo vender?) y de fondeo (¿puedo pagar?)</li>
+          <li><b>Liquidez de mercado</b> — spread, profundidad, volumen, días para liquidar</li>
+          <li><b>Bid-ask</b> — el costo real de salir de una posición</li>
+          <li><b>Activos ilíquidos</b> — deuda corporativa local, el problema del precio</li>
+          <li><b>Transformación de plazos</b> — el negocio bancario y su fragilidad</li>
+          <li><b>Descalce</b> — activo largo, pasivo corto</li>
+          <li><b>Escalera de liquidez</b> — bandas de tiempo, gap por banda y acumulado</li>
+          <li><b>Flujos contractuales vs conductuales</b> — el depósito que "no vence" pero se va</li>
+          <li><b>Activos líquidos de alta calidad</b> — el colchón y su composición</li>
+          <li><b>IRL (Colombia)</b> — indicador de riesgo de liquidez, bandas, razón</li>
+          <li><b>LCR</b> <span class="f">= HQLA / salidas netas 30d ≥ 100%</span></li>
+          <li><b>Señales tempranas</b> — concentración de fondeo, fuga de depósitos</li>
+          <li><b>Casos</b> — Northern Rock, SVB: solventes en libros, muertos por liquidez</li>
+        </ul>
+        <div class="mod-foot">
+          <span>⏱ 30 h · Noviembre</span>
+          <span class="deliv"><span>Entregable:</span> Escalera de liquidez + IRL de un banco real</span>
+        </div>
+      </div>
+
+      <div class="mod s">
+        <div class="mod-id">Módulo 07 · Diciembre 2026 · 15 h</div>
+        <div class="mod-t">La norma, el memo y la entrevista</div>
+        <div class="mod-d">El mes de cerrar. Lo que convierte todo lo anterior en una oferta de trabajo: saber qué exige el regulador, escribir como se escribe en riesgos, y poder defender cada entregable en una entrevista técnica.</div>
+        <ul class="topics">
+          <li><b>SFC</b> — qué es, qué supervisa, qué exige</li>
+          <li><b>SARM</b> — sistema de administración de riesgo de mercado</li>
+          <li><b>SARL</b> — sistema de administración de riesgo de liquidez</li>
+          <li><b>SIAR</b> — la integración de los sistemas en la nueva CBF</li>
+          <li><b>Modelo estándar</b> — cómo calcula la SFC el VeR regulatorio</li>
+          <li><b>Reporte regulatorio</b> — formatos, periodicidad, trazabilidad</li>
+          <li><b>Basilea en dos horas</b> — los tres pilares, capital, RWA</li>
+          <li><b>El memo de riesgo</b> — qué pasó, cuánto, por qué, qué se hace</li>
+          <li><b>Presentar al comité</b> — una lámina, una recomendación</li>
+          <li><b>Comunicar incertidumbre</b> — decir "no sé" con precisión</li>
+          <li><b>Portafolio de entregables</b> — 7 piezas en GitHub, ordenadas</li>
+          <li><b>Entrevista técnica</b> — las 30 preguntas que siempre caen</li>
+          <li><b>Defender un número</b> — el ejercicio final: sustentar el VaR calculado</li>
+        </ul>
+        <div class="mod-foot">
+          <span>⏱ 15 h · Diciembre</span>
+          <span class="deliv"><span>Entregable:</span> Portafolio completo + simulacro de entrevista</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ CHECKLIST ══ -->
+  <section id="checklist">
+    <div class="sec-head">
+      <div class="sec-tag">La prueba, no la sensación</div>
+      <h2>Checklist de diciembre: ¿está lista?</h2>
+      <p class="sec-desc">Sensación de progreso ≠ progreso. En la última semana de diciembre se pasa esta lista. Cada punto se hace o no se hace — no hay parcial. Si falta uno, ya sabe exactamente qué reforzar en enero.</p>
+    </div>
+
+    <div class="check">
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Explica cualquier instrumento del portafolio y a qué factores es sensible</div><div class="check-d">Sin leer notas. Un TES UVR, un forward de dólar, una simultánea.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Valora un bono y calcula duración, convexidad y DV01 a mano</div><div class="check-d">En papel, en una entrevista, sin Excel. Cae siempre.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Calcula VaR por los tres métodos y explica en qué falla cada uno</div><div class="check-d">Paramétrico, histórico y Monte Carlo. Y sabe cuál usaría y por qué.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Detecta un número mal calculado antes de enviarlo</div><div class="check-d">El hábito del top 5%: el VaR cayó 40% — ¿mejoró el riesgo o faltó una curva?</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Explica en dos frases por qué se movió el riesgo del día</div><div class="check-d">Descompone: posición nueva vs mercado vs volatilidad vs error de dato.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Construye una escalera de liquidez y calcula el IRL y el LCR</div><div class="check-d">Con bandas, gaps y colchón. Este punto es su diferenciador — pocos juniors lo tienen.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Extrae los datos con SQL, los procesa y arma el reporte solo</div><div class="check-d">De la base al PDF, sin ayuda. Automatizado.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Sabe qué exigen SARM y SARL y dónde encaja el reporte a la SFC</div><div class="check-d">No de memoria: entendiendo qué busca el supervisor y por qué.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Escribe un memo de riesgo de una página que no necesita explicación</div><div class="check-d">Qué pasó, cuánto, por qué, qué se hace, qué se necesita.</div></div></div>
+      <div class="check-row"><div class="box"></div><div><div class="check-t">Tiene 7 entregables públicos en GitHub y puede defender cada uno</div><div class="check-d">Esto es lo que la pone por encima del CV que solo dice "conocimientos en riesgo".</div></div></div>
+    </div>
+
+    <div class="note" style="margin-top:30px">
+      <div class="ic">◆</div>
+      <p><strong>Los diez puntos son el percentil 95.</strong> No porque sean difíciles, sino porque el junior promedio llega con tres o cuatro: sabe algo de teoría, algo de Excel, y nada de liquidez ni de norma. <em>La combinación completa —instrumento + dato + cálculo + norma + comunicación— es rara, y por eso se paga.</em></p>
+    </div>
+  </section>
+
+  <!-- ══ AÑO 1 ══ -->
+  <section id="ano1">
+    <div class="sec-head">
+      <div class="sec-tag">2027 · 620 horas · ya trabajando</div>
+      <h2>Año 1 — De junior contratada a junior sólida</h2>
+      <p class="sec-desc">A partir de aquí estudia mientras trabaja, lo que cambia todo: cada tema tiene dónde aplicarse el lunes siguiente. El objetivo del año es dejar de depender de la caja negra — entender los modelos que corre y empezar a criticarlos.</p>
+    </div>
+
+    <div class="phase-head p1">
+      <div><div class="phase-when">Año 1 · 2027</div><div class="phase-name">Profundidad en mercado, entrada real a liquidez</div></div>
+      <div class="phase-hrs">620 h</div>
+    </div>
+
+    <div class="mods">
+
+      <div class="mod m">
+        <div class="mod-id">Módulo 08 · Ene — Feb 2027 · 85 h</div>
+        <div class="mod-t">Volatilidad y series de tiempo financieras</div>
+        <div class="mod-d">La volatilidad no es constante, y ese solo hecho explica por qué el VaR de un mercado tranquilo subestima el riesgo del mercado que viene.</div>
+        <ul class="topics">
+          <li><b>Hechos estilizados</b> — colas gordas, clustering, efecto apalancamiento</li>
+          <li><b>Volatilidad histórica</b> — ventana móvil y el problema del fantasma</li>
+          <li><b>EWMA</b> <span class="f">σ²ₜ = λσ²ₜ₋₁ + (1−λ)r²ₜ₋₁</span> — RiskMetrics, λ = 0.94</li>
+          <li><b>ARCH</b> — la idea de Engle</li>
+          <li><b>GARCH(1,1)</b> <span class="f">σ²ₜ = ω + αr²ₜ₋₁ + βσ²ₜ₋₁</span></li>
+          <li><b>Persistencia</b> — α+β y cuánto dura un shock</li>
+          <li><b>Asimetría</b> — EGARCH, GJR: las malas noticias pesan más</li>
+          <li><b>Pronóstico de volatilidad</b> — horizonte, reversión a la media</li>
+          <li><b>Raíz del tiempo</b> — <span class="f">σ_h = σ₁√h</span> y cuándo miente</li>
+          <li><b>Volatilidad implícita</b> — lo que el mercado cree del futuro</li>
+          <li><b>Correlación dinámica</b> — DCC: matrices que cambian en crisis</li>
+          <li><b>Estacionariedad</b> — ADF, KPSS</li>
+          <li><b>Aplicación</b> — alimentar el VaR con vol condicional</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 85 h</span><span class="deliv"><span>Entregable:</span> GARCH sobre COLCAP y USD/COP</span></div>
+      </div>
+
+      <div class="mod m">
+        <div class="mod-id">Módulo 09 · Mar — Abr 2027 · 110 h</div>
+        <div class="mod-t">VaR y Expected Shortfall — nivel profesional</div>
+        <div class="mod-d">Ahora sí, a fondo: por qué el VaR es una medida defectuosa, por qué Basilea lo reemplazó, y cómo se prueba formalmente si un modelo sirve.</div>
+        <ul class="topics">
+          <li><b>Repaso crítico</b> — los tres métodos y sus supuestos ocultos</li>
+          <li><b>Histórico ponderado</b> — decaimiento exponencial</li>
+          <li><b>Filtered Historical Simulation</b> — GARCH + bootstrap: el estándar práctico</li>
+          <li><b>Full revaluation vs delta-normal</b> — precisión contra tiempo de cómputo</li>
+          <li><b>Subaditividad</b> — el VaR castiga la diversificación (a veces)</li>
+          <li><b>Medidas coherentes</b> — los cuatro axiomas de Artzner</li>
+          <li><b>Expected Shortfall</b> <span class="f">ES = E[L | L &gt; VaR]</span></li>
+          <li><b>Por qué Basilea migró a ES</b> — el argumento completo</li>
+          <li><b>Backtesting formal</b> — Kupiec (POF), Christoffersen (independencia)</li>
+          <li><b>Clustering de excepciones</b> — la señal de un modelo lento</li>
+          <li><b>Semáforo de Basilea</b> — verde, amarillo, rojo y sus consecuencias</li>
+          <li><b>Escalamiento temporal</b> — el supuesto iid y su falla</li>
+          <li><b>VaR incremental y componente</b> — atribución por mesa</li>
+          <li><b>Documentar un modelo</b> — supuestos, limitaciones, uso previsto</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 110 h</span><span class="deliv"><span>Entregable:</span> Backtesting formal del motor de VaR</span></div>
+      </div>
+
+      <div class="mod m">
+        <div class="mod-id">Módulo 10 · May — Jun 2027 · 105 h</div>
+        <div class="mod-t">Derivados, opciones y griegas</div>
+        <div class="mod-d">Con opciones el riesgo deja de ser lineal y el VaR simple deja de servir. No hace falta derivar Black-Scholes: hace falta usarlo, leer las griegas y saber dónde se rompe.</div>
+        <ul class="topics">
+          <li><b>Forwards y futuros</b> — valoración, margen, basis</li>
+          <li><b>Swaps</b> — IRS, CCS; valoración por descuento de patas</li>
+          <li><b>Opciones</b> — call, put, paridad put-call</li>
+          <li><b>Estrategias</b> — spread, straddle, collar</li>
+          <li><b>Árbol binomial</b> — la intuición del no arbitraje</li>
+          <li><b>Black-Scholes</b> — usarlo, y conocer sus cinco supuestos falsos</li>
+          <li><b>Delta</b> — cobertura, delta-hedging</li>
+          <li><b>Gamma</b> — la curvatura: por qué la cobertura se desajusta</li>
+          <li><b>Vega</b> — el riesgo que se olvida hasta que estalla</li>
+          <li><b>Theta y Rho</b> — tiempo y tasa</li>
+          <li><b>Volatilidad implícita</b> — invertir el modelo</li>
+          <li><b>Smile y skew</b> — la prueba de que el modelo está mal</li>
+          <li><b>VaR con no linealidad</b> — delta-gamma vs revaluación completa</li>
+          <li><b>Riesgo de derivados en el balance</b> — lectura práctica</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 105 h</span><span class="deliv"><span>Entregable:</span> Pricer de opciones + griegas de un libro</span></div>
+      </div>
+
+      <div class="mod c">
+        <div class="mod-id">Módulo 11 · Jul — Ago 2027 · 100 h</div>
+        <div class="mod-t">Riesgo de liquidez de mercado</div>
+        <div class="mod-d">Poder vender no es lo mismo que poder vender rápido al precio de pantalla. Aquí se mide esa diferencia — y en un mercado como el colombiano, esa diferencia es grande.</div>
+        <ul class="topics">
+          <li><b>Las cuatro dimensiones</b> — spread, profundidad, resiliencia, inmediatez</li>
+          <li><b>Bid-ask</b> — cotizado, efectivo, realizado</li>
+          <li><b>Libro de órdenes</b> — profundidad por nivel de precio</li>
+          <li><b>Ratio de Amihud</b> <span class="f">ILLIQ = |r| / volumen</span></li>
+          <li><b>Medida de Roll</b> — spread implícito</li>
+          <li><b>Impacto de precio</b> — vender mueve el precio en contra</li>
+          <li><b>Días para liquidar</b> — posición ÷ volumen diario</li>
+          <li><b>Concentración</b> — cuánto de la emisión se tiene</li>
+          <li><b>LVaR</b> — VaR ajustado por el costo de liquidación</li>
+          <li><b>Horizontes de liquidez</b> — el enfoque de FRTB</li>
+          <li><b>Liquidación óptima</b> — vender rápido y barato, o lento y arriesgado</li>
+          <li><b>Haircuts</b> — colateral, repo, márgenes</li>
+          <li><b>Espirales de liquidez</b> — fondeo y mercado retroalimentándose</li>
+          <li><b>Iliquidez local</b> — deuda corporativa colombiana, el caso difícil</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 100 h</span><span class="deliv"><span>Entregable:</span> LVaR de un portafolio de renta fija local</span></div>
+      </div>
+
+      <div class="mod c full">
+        <div class="mod-id">Módulo 12 · Sep — Nov 2027 · 120 h · Especialidad</div>
+        <div class="mod-t">Liquidez de fondeo, ALM e IRRBB</div>
+        <div class="mod-d">El módulo más largo del año, y el que define su perfil. El riesgo de liquidez de fondeo es el que efectivamente mata bancos, y muy poca gente lo domina bien. Quien lo domina no compite con nadie.</div>
+        <div class="cols">
+          <div>
+            <h5>▸ Estructura y medición</h5>
+            <ul class="topics">
+              <li><b>El balance bancario</b> — de dónde sale la plata y a dónde va</li>
+              <li><b>Transformación de plazos</b> — la fragilidad estructural</li>
+              <li><b>Escalera de liquidez</b> — bandas, gap simple y acumulado</li>
+              <li><b>Flujos conductuales</b> — modelar lo que no tiene vencimiento</li>
+              <li><b>Depósitos core vs volátiles</b> — decaimiento, estabilidad</li>
+              <li><b>Prepago</b> — el activo que vuelve antes de tiempo</li>
+              <li><b>Concentración de fondeo</b> — por contraparte, producto, plazo</li>
+              <li><b>HQLA</b> — nivel 1, 2A, 2B; qué cuenta y con qué haircut</li>
+              <li><b>Survival horizon</b> — cuántos días sin fondeo nuevo</li>
+            </ul>
+          </div>
+          <div>
+            <h5>▸ Indicadores y gestión</h5>
+            <ul class="topics">
+              <li><b>LCR</b> — construcción completa, no solo la fórmula</li>
+              <li><b>NSFR</b> — fondeo estable disponible vs requerido</li>
+              <li><b>IRL</b> — el indicador colombiano, bandas y razón</li>
+              <li><b>SARL</b> — el sistema completo, no solo el indicador</li>
+              <li><b>Early warning indicators</b> — ver la fuga antes de la fuga</li>
+              <li><b>Contingency Funding Plan</b> — el plan del día malo</li>
+              <li><b>ALCO</b> — cómo se gobierna el balance</li>
+              <li><b>IRRBB</b> — EVE vs NII, las dos ópticas</li>
+              <li><b>FTP</b> — cobrar la liquidez internamente</li>
+            </ul>
+          </div>
+        </div>
+        <div class="formula">
+          <div class="c">// La aritmética del descalce</div>
+          Gap_t = Entradas_t − Salidas_t        <span class="c">// gap acumulado = Σ Gap_t</span><br>
+          <div class="c">// Gap acumulado negativo en las bandas cortas = vulnerabilidad.</div>
+          <div class="c">// SVB (2023): solvente en libros. Descalce mal cubierto, depósitos concentrados. Murió en 48 horas.</div>
+        </div>
+        <div class="mod-foot"><span>⏱ 120 h · Sep–Nov · su ventaja competitiva de largo plazo</span><span class="deliv"><span>Entregable:</span> LCR, NSFR e IRL completos de un banco real</span></div>
+      </div>
+
+      <div class="mod s">
+        <div class="mod-id">Módulo 13 · Diciembre 2027 · 100 h</div>
+        <div class="mod-t">Basilea, FRTB y el marco de la SFC</div>
+        <div class="mod-d">El modelo no existe si el regulador no lo acepta. Del texto original, no de un resumen.</div>
+        <ul class="topics">
+          <li><b>Arquitectura de Basilea</b> — I, II, III y reformas finales</li>
+          <li><b>Los tres pilares</b> — capital, supervisión, disciplina de mercado</li>
+          <li><b>Capital regulatorio</b> — CET1, AT1, Tier 2, RWA</li>
+          <li><b>FRTB</b> — la revisión del libro de negociación</li>
+          <li><b>Enfoque estándar</b> — método basado en sensibilidades</li>
+          <li><b>Modelos internos</b> — ES en vez de VaR</li>
+          <li><b>P&amp;L attribution test</b> — el examen que reprueban los modelos</li>
+          <li><b>Factores no modelables (NMRF)</b> — el castigo de la iliquidez</li>
+          <li><b>Frontera trading / banking book</b> — y su arbitraje</li>
+          <li><b>IRRBB</b> — el estándar de Basilea, escenarios de shock</li>
+          <li><b>SARM</b> — el modelo estándar de VeR de la SFC, en detalle</li>
+          <li><b>SIAR</b> — la reorganización de los sistemas en la nueva CBF</li>
+          <li><b>Reporte regulatorio</b> — formatos, cuadres, trazabilidad</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 100 h</span><span class="deliv"><span>Entregable:</span> VeR estándar SFC vs VaR interno — informe comparativo</span></div>
+      </div>
+
+    </div>
+
+    <div class="note">
+      <div class="ic">◆</div>
+      <p><strong>Cierre del Año 1:</strong> a esta altura ya no corre modelos ajenos — los entiende, los critica y los documenta. Y tiene algo que casi nadie tiene en el mercado local: <em>dominio real de liquidez de fondeo</em>, que es exactamente el perfil que buscan tesorería, ALM y riesgo estructural.</p>
+    </div>
+  </section>
+
+  <!-- ══ AÑO 2 ══ -->
+  <section id="ano2">
+    <div class="sec-head">
+      <div class="sec-tag">2028 · 620 horas</div>
+      <h2>Año 2 — De sólida a especialista</h2>
+      <p class="sec-desc">El año en que deja de ser quien reporta el riesgo y pasa a ser quien decide cómo se mide. Aquí sí entra la técnica avanzada — pero ahora tiene dónde aplicarla y por qué le importa.</p>
+    </div>
+
+    <div class="phase-head p2">
+      <div><div class="phase-when">Año 2 · 2028</div><div class="phase-name">Colas, estrés, contraparte, validación y capstone</div></div>
+      <div class="phase-hrs">620 h</div>
+    </div>
+
+    <div class="mods">
+
+      <div class="mod c">
+        <div class="mod-id">Módulo 14 · Ene — Feb 2028 · 95 h</div>
+        <div class="mod-t">Colas, valores extremos y cópulas</div>
+        <div class="mod-d">El momento en que todo cae junto es justo cuando la correlación normal deja de funcionar. Esto es lo que separa a quien mide riesgo de quien lo entiende.</div>
+        <ul class="topics">
+          <li><b>Por qué fallan las colas normales</b> — evidencia empírica</li>
+          <li><b>Teoría de Valores Extremos</b> — el marco formal</li>
+          <li><b>Block maxima y GEV</b> — Gumbel, Fréchet, Weibull</li>
+          <li><b>Peaks Over Threshold</b> — el enfoque práctico</li>
+          <li><b>Pareto Generalizada</b> — el índice de cola</li>
+          <li><b>Selección de umbral</b> — mean excess plot</li>
+          <li><b>VaR y ES con EVT</b> — cuantiles extremos con pocos datos</li>
+          <li><b>Cópulas</b> — teorema de Sklar: separar marginal de dependencia</li>
+          <li><b>Cópula gaussiana</b> — la que falló en 2008</li>
+          <li><b>Cópula t y arquimedianas</b> — Gumbel, Clayton</li>
+          <li><b>Dependencia de cola</b> — la probabilidad de caer juntos</li>
+          <li><b>Simulación con cópulas</b> — escenarios conjuntos realistas</li>
+          <li><b>Correlación en crisis</b> — el fin de la diversificación</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 95 h</span><span class="deliv"><span>Entregable:</span> VaR con EVT vs VaR normal — cuánto subestima</span></div>
+      </div>
+
+      <div class="mod c">
+        <div class="mod-id">Módulo 15 · Mar — Abr 2028 · 100 h</div>
+        <div class="mod-t">Stress testing y análisis de escenarios</div>
+        <div class="mod-d">El VaR describe días normales. El estrés describe el día que importa. Diseñar un escenario severo pero creíble es un oficio.</div>
+        <ul class="topics">
+          <li><b>Por qué el VaR no basta</b> — el problema del más allá de la cola</li>
+          <li><b>Escenarios históricos</b> — 2008, 2013 taper, 2020, 2022</li>
+          <li><b>Escenarios hipotéticos</b> — construcción coherente</li>
+          <li><b>Sensibilidad univariada</b> — shock a un factor</li>
+          <li><b>Escenarios multifactor</b> — correlaciones bajo estrés</li>
+          <li><b>Reverse stress testing</b> — ¿qué escenario me quiebra?</li>
+          <li><b>Severidad vs plausibilidad</b> — el equilibrio difícil</li>
+          <li><b>Estrés de liquidez</b> — fuga de depósitos, cierre de mercados</li>
+          <li><b>Estrés combinado</b> — mercado + liquidez juntos (lo realista)</li>
+          <li><b>Escenario Colombia</b> — shock de petróleo, salida de capitales, devaluación</li>
+          <li><b>Ejercicios supervisores</b> — cómo los plantea la SFC</li>
+          <li><b>De escenario a decisión</b> — límites, apetito, capital</li>
+          <li><b>Presentar al comité</b> — el escenario que sí se cree</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 100 h</span><span class="deliv"><span>Entregable:</span> Escenario combinado mercado+liquidez e informe</span></div>
+      </div>
+
+      <div class="mod s">
+        <div class="mod-id">Módulo 16 · May — Jun 2028 · 95 h</div>
+        <div class="mod-t">Riesgo de contraparte y XVA</div>
+        <div class="mod-d">En derivados OTC el riesgo de mercado y el de crédito se cruzan: la exposición depende del precio, y el precio depende de quién esté enfrente.</div>
+        <ul class="topics">
+          <li><b>Exposición</b> — actual vs potencial futura</li>
+          <li><b>PFE</b> — perfil de exposición en el tiempo</li>
+          <li><b>EE y EPE</b> — exposición esperada</li>
+          <li><b>Netting</b> — acuerdos ISDA, compensación</li>
+          <li><b>Colateral</b> — CSA, umbral, llamados de margen</li>
+          <li><b>Margen inicial vs de variación</b></li>
+          <li><b>CVA</b> — el ajuste por riesgo de crédito de la contraparte</li>
+          <li><b>DVA</b> — el ajuste incómodo</li>
+          <li><b>FVA, MVA, KVA</b> — el resto de la familia</li>
+          <li><b>Wrong-way risk</b> — la exposición crece justo cuando el otro va a caer</li>
+          <li><b>CCP</b> — cámaras centrales, CRCC, fondo de garantía</li>
+          <li><b>SA-CCR</b> — el enfoque estándar</li>
+          <li><b>Caso Archegos</b> — margen, apalancamiento y ceguera</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 95 h</span><span class="deliv"><span>Entregable:</span> Perfil de PFE y CVA de un swap</span></div>
+      </div>
+
+      <div class="mod s">
+        <div class="mod-id">Módulo 17 · Jul — Ago 2028 · 95 h</div>
+        <div class="mod-t">Validación y gobierno de modelos</div>
+        <div class="mod-d">Aquí cruza la línea que casi nadie cruza: pasar de usar modelos a poder aprobarlos o rechazarlos. Es el paso natural hacia un rol senior.</div>
+        <ul class="topics">
+          <li><b>Riesgo de modelo</b> — definición, fuentes, cómo se materializa</li>
+          <li><b>SR 11-7</b> — el estándar de gobierno de modelos</li>
+          <li><b>Tres líneas de defensa</b> — negocio, riesgo, auditoría</li>
+          <li><b>Ciclo de vida</b> — desarrollo, validación, aprobación, monitoreo, retiro</li>
+          <li><b>Validación conceptual</b> — ¿tiene sentido el modelo?</li>
+          <li><b>Validación de datos</b> — calidad, linaje, representatividad</li>
+          <li><b>Backtesting como evidencia</b> — no como trámite</li>
+          <li><b>Benchmarking</b> — campeón vs retador</li>
+          <li><b>Análisis de sensibilidad</b> — estabilidad ante supuestos</li>
+          <li><b>Documentación</b> — reproducibilidad, versionado, trazabilidad</li>
+          <li><b>Hallazgos</b> — cómo se escribe y se escala uno</li>
+          <li><b>Gobierno de datos</b> — diccionario, dueños, controles</li>
+          <li><b>Ética del modelo</b> — cuándo decir que el número no sirve</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 95 h</span><span class="deliv"><span>Entregable:</span> Informe de validación independiente</span></div>
+      </div>
+
+      <div class="mod s">
+        <div class="mod-id">Módulo 18 · Sep — Oct 2028 · 85 h</div>
+        <div class="mod-t">Riesgo integrado y visión de portafolio</div>
+        <div class="mod-d">Los riesgos no viven separados. El paso final del analista: verlos juntos, como los ve el comité y como los ve el regulador.</div>
+        <ul class="topics">
+          <li><b>Taxonomía completa</b> — mercado, crédito, liquidez, operacional</li>
+          <li><b>Interacción</b> — cómo un shock de mercado se vuelve uno de liquidez</li>
+          <li><b>Riesgo de crédito de emisor</b> — spread, migración, default</li>
+          <li><b>Agregación de riesgos</b> — sumar mal es el error clásico</li>
+          <li><b>Capital económico</b> — vs capital regulatorio</li>
+          <li><b>RAROC</b> — rentabilidad ajustada por riesgo</li>
+          <li><b>Asignación de capital</b> — por mesa y por negocio</li>
+          <li><b>Apetito de riesgo</b> — del enunciado del board al límite operativo</li>
+          <li><b>ICAAP / ILAAP</b> — autoevaluación de capital y liquidez</li>
+          <li><b>Riesgo climático</b> — la frontera regulatoria que viene</li>
+          <li><b>Tablero de riesgos</b> — qué mira un comité y en qué orden</li>
+        </ul>
+        <div class="mod-foot"><span>⏱ 85 h</span><span class="deliv"><span>Entregable:</span> Tablero integrado de riesgos</span></div>
+      </div>
+
+      <div class="mod full" style="border-top-color:var(--amber)">
+        <div class="mod-id">Módulo 19 · Nov — Dic 2028 · 150 h · Capstone</div>
+        <div class="mod-t">Proyecto final y posicionamiento profesional</div>
+        <div class="mod-d">Todo junto, en un solo artefacto que se pueda enseñar. Y el cierre: convertir 29 meses de trabajo en una posición real en el mercado.</div>
+        <div class="cols">
+          <div>
+            <h5>▸ El capstone</h5>
+            <ul class="topics">
+              <li><b>Portafolio real</b> — bonos, acciones, FX y derivados</li>
+              <li><b>Mapeo a factores</b> — completo y documentado</li>
+              <li><b>VaR y ES</b> — tres métodos, con backtesting formal</li>
+              <li><b>Ajuste por liquidez</b> — LVaR y horizontes</li>
+              <li><b>Escalera de liquidez</b> — LCR, NSFR, IRL</li>
+              <li><b>Estrés combinado</b> — mercado + fondeo</li>
+              <li><b>Validación</b> — documento de modelo completo</li>
+              <li><b>Memo ejecutivo</b> — una página, para el comité</li>
+            </ul>
+          </div>
+          <div>
+            <h5>▸ El posicionamiento</h5>
+            <ul class="topics">
+              <li><b>FRM (GARP)</b> — el temario ya está cubierto: Parte I y II</li>
+              <li><b>Portafolio público</b> — 19 entregables en GitHub</li>
+              <li><b>Escritura</b> — notas periódicas de riesgo con rigor</li>
+              <li><b>Red profesional</b> — riesgo, tesorería, ALM, regulador</li>
+              <li><b>Perfil objetivo</b> — especialista en liquidez y riesgo estructural</li>
+              <li><b>La conversación de ascenso</b> — con evidencia, no con antigüedad</li>
+              <li><b>Siguiente frontera</b> — validación, modelos, o jefatura</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mod-foot"><span>⏱ 150 h · Nov–Dic 2028</span><span class="deliv"><span>Entregable:</span> Sistema completo de riesgo + FRM + portafolio público</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ BIBLIOGRAFÍA ══ -->
+  <section id="biblio">
+    <div class="sec-head">
+      <div class="sec-tag">Materiales</div>
+      <h2>Bibliografía — pocos libros, leídos de verdad</h2>
+      <p class="sec-desc">Para el sprint, un solo texto base y mucha práctica. La teoría pesada llega después, cuando ya tenga dónde aplicarla.</p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Fase</th><th>Texto</th><th>Para</th><th>Tipo</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">SPRINT</td><td><b>Risk Management and Financial Institutions</b> — John Hull</td><td class="mono">El texto base del sprint</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">SPRINT</td><td><b>Fixed Income Securities</b> — Tuckman &amp; Serrat (cap. 1–6)</td><td class="mono">Módulo 02</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">SPRINT</td><td><b>Python for Data Analysis</b> — McKinney</td><td class="mono">Módulo 04</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">SPRINT</td><td><b>Circular Básica Financiera</b> — SFC (SARM, SARL, SIAR)</td><td class="mono">Módulos 06, 07</td><td class="mono">Regulatorio</td></tr>
+          <tr><td class="mono">SPRINT</td><td><b>Informes de riesgo del Banco de la República</b></td><td class="mono">Contexto local</td><td class="mono">Reporte</td></tr>
+          <tr><td class="mono">AÑO 1</td><td><b>Financial Risk Forecasting</b> — Danielsson</td><td class="mono">Módulos 08, 09</td><td class="mono">Libro + código</td></tr>
+          <tr><td class="mono">AÑO 1</td><td><b>Value at Risk</b> — Jorion</td><td class="mono">Módulo 09</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">AÑO 1</td><td><b>Options, Futures and Other Derivatives</b> — Hull</td><td class="mono">Módulo 10</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">AÑO 1</td><td><b>Liquidity Risk Measurement and Management</b> — Matz &amp; Neu</td><td class="mono">Módulo 12</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">AÑO 1</td><td><b>Bank Asset and Liability Management</b> — Choudhry</td><td class="mono">Módulo 12</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">AÑO 1</td><td><b>Principles for Sound Liquidity Risk Management</b> — BCBS</td><td class="mono">Módulo 12</td><td class="mono">Regulatorio</td></tr>
+          <tr><td class="mono">AÑO 1</td><td><b>Minimum Capital Requirements for Market Risk (FRTB)</b> — BCBS</td><td class="mono">Módulo 13</td><td class="mono">Regulatorio</td></tr>
+          <tr><td class="mono">AÑO 2</td><td><b>Quantitative Risk Management</b> — McNeil, Frey &amp; Embrechts</td><td class="mono">Módulo 14</td><td class="mono">Referencia</td></tr>
+          <tr><td class="mono">AÑO 2</td><td><b>Market Liquidity</b> — Foucault, Pagano &amp; Röell</td><td class="mono">Módulo 11 / 14</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">AÑO 2</td><td><b>The xVA Challenge</b> — Gregory</td><td class="mono">Módulo 16</td><td class="mono">Libro</td></tr>
+          <tr><td class="mono">AÑO 2</td><td><b>SR 11-7: Model Risk Management</b> — Fed / OCC</td><td class="mono">Módulo 17</td><td class="mono">Regulatorio</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:28px">
+      <div class="ic">◆</div>
+      <p><strong>Sobre el FRM:</strong> el temario de este plan cubre la Parte I hacia el final del Año 1 y la Parte II durante el Año 2. Es opcional. <em>Sirve como fecha límite externa que obliga a estudiar</em> — pero los 19 entregables demuestran más en una entrevista que el diploma, porque muestran que puede hacer el trabajo, no solo aprobar un examen.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p class="foot-q">"El riesgo de mercado te dice cuánto puedes perder. El riesgo de liquidez te dice si vas a poder salir."</p>
+    <div class="foot-line">19 Módulos · 1.500 Horas · 29 Meses · <b>Contratable en diciembre de 2026</b></div>
+  </footer>
+
+</div>
+</body>
+</html>
